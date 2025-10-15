@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_car" model="res.groups">
+        <field name="name">Car</field>
+        <field name="category_id" ref="base.module_category_human_resources_fleet"/>
+        <field name="implied_ids" eval="[(4, ref('fleet.fleet_group_user'))]"/>
+    </record>
+
+    <record id="fleet.fleet_group_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('add_car_to_product.group_car'))]"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_product_form_inherit_autoparts" model="ir.ui.view">
+        <field name="name">product.product.form.autoparts</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_general']" position="inside">
+                <field name="ovoko_part_id"/>
+            </xpath>
+            <xpath expr="//label[@for='name']" position="before">
+                <label for="name" string="Name"/>
+                <h1>
+                    <div class="d-flex">
+                        <field class="text-break" name="display_name" options="{'line_breaks': False}" widget="text"/>
+                    </div>
+                </h1>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Autoparts" invisible="not is_autoparts" groups="add_car_to_product.group_car">
+                    <group>
+                        <field name="for_all_models"/>
+                        <field name="oem"/>
+                    </group>
+                    <group colspan="4">
+                        <field name="compatible_vehicle_ids" widget="many2many">
+                            <tree create="true" editable="bottom">
+                                <field name="brand_id" string="Manufacturer"/>
+                                <field name="name" string="Model name"/>
+                                <field name="model_type"/>
+                                <field name="model_year_from" string="Year From"/>
+                                <field name="model_year_to" string="Year To"/>
+                                <field name="default_fuel_type" string="FuelType"/>
+                                <field name="transmission"/>
+                            </tree>
+                            <form>
+                                <group>
+                                    <field name="brand_id"/>
+                                    <field name="name"/>
+                                </group>
+                            </form>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

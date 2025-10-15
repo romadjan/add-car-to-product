@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vehicle_filter_panel" name="Vehicle Filter Panel">
+        <div class="vehicle-filter-panel card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Search by Vehicle</h5>
+                <form method="get" class="vehicle-filter-form row g-2">
+                    <input type="hidden" name="search" t-att-value="search or ''"/>
+                    <input type="hidden" name="order" t-att-value="request.params.get('order', '')"/>
+
+                    <div class="col-md-3 col-sm-6">
+                        <label for="vehicle_brand" class="form-label">Manufacturer</label>
+                        <select name="vehicle_brand" id="vehicle_brand" class="form-select">
+                            <option value="">All Manufacturers</option>
+                            <t t-foreach="vehicle_brands" t-as="brand">
+                                <option t-att-value="brand.id"
+                                        t-att-selected="str(brand.id) == selected_brand">
+                                    <t t-esc="brand.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3 col-sm-6">
+                        <label for="vehicle_model" class="form-label">Model Name</label>
+                        <select name="vehicle_model" id="vehicle_model" class="form-select">
+                            <option value="">All Models</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 col-sm-6">
+                        <label for="vehicle_year" class="form-label">Year</label>
+                        <select name="vehicle_year" id="vehicle_year" class="form-select">
+                            <option value="">Any Year</option>
+                            <t t-foreach="available_years" t-as="year">
+                                <option t-att-value="year"
+                                        t-att-selected="str(year) == selected_year">
+                                    <t t-esc="year"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2 col-sm-6">
+                        <label for="vehicle_volume" class="form-label">Volume (L)</label>
+                        <select name="vehicle_volume" id="vehicle_volume" class="form-select">
+                            <option value="">Any Volume</option>
+                            <t t-foreach="available_volumes" t-as="volume">
+                                <option t-att-value="volume"
+                                        t-att-selected="str(volume) == selected_volume">
+                                    <t t-esc="volume"/>L
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+</odoo>
